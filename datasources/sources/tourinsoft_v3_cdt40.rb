@@ -125,7 +125,7 @@ class TourinsoftV3Cdt40Source < TourinsoftV3Source
       }, :merge)&.compact_blank,
       'capacity:beds': jp_first(r, '.CAPACITEs[*].Nombretotaldelits')&.to_i,
       'capacity:rooms': jp_first_present(r, '.CAPACITEs[*].Nombretotaldechambres', '.CAPACITEs[*].Nombredechambres')&.to_i,
-      'capacity:persons': jp_first(r, '.CAPACITEs[*].Capacitedaccueiltotale')&.to_i,
+      'capacity:persons': jp_first_present(r, '.CAPACITEs[*].Capacitedaccueiltotale', '.CAPACITEs[*].CapacitetotaleNombredepersonnes')&.to_i,
       'capacity:caravans': jp_first(r, '.CAPACITEs[*].Nombredemplacementscaravanes')&.to_i,
       'capacity:cabins': jp_first(r, '.CAPACITEs[*].Nombredemplacementsmobilhomes')&.to_i,
       'capacity:pitches': jp_first_present(r, '.CAPACITEs[*].Nombredemplacements', '.CAPACITEs[*].Nombretotaldemplacements')&.to_i,
