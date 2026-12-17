@@ -56,6 +56,7 @@ module TourinsoftSirtaquiMixin
     'Tartines' => { amenity: 'restaurant' }, # FIXME: add specific tags
     'Triperies' => { amenity: 'restaurant' }, # FIXME: add specific tags
     'Viandes' => { amenity: 'restaurant', cuisine: ['meat'] },
+    'Planches' => { amenity: 'restaurant' },
     # Non Restaurant
     'Fromage' => { shop: 'cheese' },
     'Fromagerie' => { shop: 'cheese' },
