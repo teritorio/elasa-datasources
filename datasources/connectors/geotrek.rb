@@ -31,5 +31,7 @@ class Geotrek < Connector
     }))
 
     super
+
+    kiba.transform(GpxTransformer, GpxTransformer::Settings.from_hash({}))
   end
 end

@@ -82,7 +82,6 @@ class Job
       (tasks || []).select{ |task| ![ValidateTransformer].include?(task[:class]) }.each{ |task|
         transform(task[:class], task[:class].const_get(:Settings).from_hash(task[:settings]))
       }
-      transform(GpxTransformer, GpxTransformer::Settings.from_hash({}))
       transform(EndDateTransformer, Transformer::TransformerSettings.from_hash({}))
       transform(MetadataMerge, MetadataMerge::Settings.from_hash({ 'destination_id' => job_id })) # Merge before validate
       transform(SanitizeTagsTransformer, Transformer::TransformerSettings.from_hash({}))

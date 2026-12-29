@@ -59,6 +59,8 @@ class Apidae < Connector
         name,
         ApidaeSource::Settings.from_hash(@settings.merge({ 'selection_id' => selection['id'] })),
       )
+
+      kiba.transform(GpxTransformer, GpxTransformer::Settings.from_hash({}))
     }
   end
 end

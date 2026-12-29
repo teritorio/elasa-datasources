@@ -40,6 +40,8 @@ class TourinsoftV3 < Connector
         { 'fr-FR' => name },
         self.class.source_class.const_get(:Settings).from_hash(@settings.merge({ 'syndication' => syndication, 'select_config' => select_config })),
       )
+
+      kiba.transform(GpxTransformer, GpxTransformer::Settings.from_hash({}))
     }
   end
 end
