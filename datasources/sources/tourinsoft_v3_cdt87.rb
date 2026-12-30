@@ -90,4 +90,11 @@ class TourinsoftV3Cdt87Source < TourinsoftV3Source
         r['ObjectTypeName'] == 'Hôtel' ? { tourism: 'hotel' } : {},
       )
   end
+
+  sig { params(feat: T.untyped).returns(T.nilable(T::Array[T.any(Integer, String)])) }
+  def map_refs(feat)
+    return unless feat[0] == :feature
+
+    feat.dig(1, 'PrestationsLieess')&.pluck('Offresassociees')
+  end
 end
